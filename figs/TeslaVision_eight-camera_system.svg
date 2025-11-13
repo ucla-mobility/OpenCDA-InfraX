@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="350"
+   height="200"
+   viewBox="0 0 350 200.00001"
+   version="1.1"
+   id="svg5616"
+   inkscape:version="0.92.3 (2405546, 2018-03-11)"
+   sodipodi:docname="Tesla camera angles -vI.svg">
+  <defs
+     id="defs5610">
+    <pattern
+       y="0"
+       x="0"
+       height="6"
+       width="6"
+       patternUnits="userSpaceOnUse"
+       id="EMFhbasepattern" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1"
+     inkscape:cx="117.59615"
+     inkscape:cy="77.317248"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer4"
+     showgrid="true"
+     units="px"
+     inkscape:snap-object-midpoints="true"
+     inkscape:window-width="1366"
+     inkscape:window-height="705"
+     inkscape:window-x="-8"
+     inkscape:window-y="359"
+     inkscape:window-maximized="1"
+     inkscape:snap-grids="true"
+     inkscape:snap-text-baseline="true">
+    <inkscape:grid
+       type="xygrid"
+       id="grid6161"
+       spacingx="10"
+       spacingy="10" />
+  </sodipodi:namedview>
+  <metadata
+     id="metadata5613">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:groupmode="layer"
+     id="layer6"
+     inkscape:label="radar &amp; ultrasonic"
+     style="display:none">
+    <path
+       transform="translate(0,-922.51966)"
+       d="m 252.59471,974.40715 a 160,160 0 0 1 0,96.22585 L 100,1022.5201 Z"
+       sodipodi:end="0.30543262"
+       sodipodi:start="5.9777527"
+       sodipodi:ry="160"
+       sodipodi:rx="160"
+       sodipodi:cy="1022.5201"
+       sodipodi:cx="100"
+       sodipodi:type="arc"
+       id="path6193"
+       style="display:inline;opacity:1;fill:#888888;fill-opacity:0.26666667;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+    <rect
+       ry="5"
+       rx="5"
+       y="90.999969"
+       x="89.5"
+       height="18"
+       width="21"
+       id="rect6196"
+       style="opacity:1;fill:#ffff00;fill-opacity:0.26666667;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="forward"
+     style="display:inline"
+     transform="translate(0,-922.51966)">
+    <path
+       style="opacity:1;fill:#0088ff;fill-opacity:0.26666667;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path6165"
+       sodipodi:type="arc"
+       sodipodi:cx="100"
+       sodipodi:cy="1022.5201"
+       sodipodi:rx="60"
+       sodipodi:ry="60"
+       sodipodi:start="5.2359878"
+       sodipodi:end="1.0471976"
+       d="m 130,970.55856 a 60,60 0 0 1 30,51.96154 60,60 0 0 1 -30,51.9615 l -30,-51.9615 z" />
+    <path
+       d="m 235.94617,959.12734 a 150,150 0 0 1 0,126.78546 L 100,1022.5201 Z"
+       sodipodi:end="0.43633231"
+       sodipodi:start="5.846853"
+       sodipodi:ry="150"
+       sodipodi:rx="150"
+       sodipodi:cy="1022.5201"
+       sodipodi:cx="100"
+       sodipodi:type="arc"
+       id="path6168"
+       style="opacity:1;fill:#0088ff;fill-opacity:0.26666667;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+    <path
+       style="opacity:1;fill:#0088ff;fill-opacity:0.26666667;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path6170"
+       sodipodi:type="arc"
+       sodipodi:cx="100"
+       sodipodi:cy="1022.5201"
+       sodipodi:rx="250"
+       sodipodi:ry="250"
+       sodipodi:start="5.9777527"
+       sodipodi:end="0.30543262"
+       d="m 338.42924,947.34363 a 250,250 0 0 1 0,150.35287 L 100,1022.5201 Z" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
+       x="320"
+       y="1022.5197"
+       id="text6201"><tspan
+         sodipodi:role="line"
+         id="tspan6199"
+         x="320"
+         y="1022.5197"
+         style="font-size:5.33333349px;line-height:0">Narrow FWD</tspan><tspan
+         sodipodi:role="line"
+         x="320"
+         y="1032.4805"
+         style="font-size:5.33333349px;line-height:0"
+         id="tspan6231">(250m, 35°)</tspan></text>
+    <text
+       id="text6216"
+       y="1054.6232"
+       x="335.51697"
+       style="font-style:normal;font-variant:normal;font-weight:400;font-size:14.6875px;line-height:125%;font-family:Calibri;text-align:start;letter-spacing:0px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none"
+       xml:space="preserve"><tspan
+         id="tspan6214"
+         y="1054.6232"
+         x="335.51697"
+         sodipodi:role="line"><tspan
+           id="tspan6212"
+           style="font-style:normal;font-variant:normal;font-weight:400;font-size:14.6875px;font-family:Calibri;fill:#000000"
+           dy="0"
+           dx="0"> </tspan></tspan></text>
+    <text
+       id="text6237"
+       y="1022.5197"
+       x="220"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
+       xml:space="preserve"><tspan
+         style="font-size:5.33333349px;line-height:0"
+         y="1022.5197"
+         x="220"
+         id="tspan6233"
+         sodipodi:role="line">Main FWD</tspan><tspan
+         id="tspan6235"
+         style="font-size:5.33333349px;line-height:0"
+         y="1032.4805"
+         x="220"
+         sodipodi:role="line">(150m, 50°)</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
+       x="140"
+       y="1022.5197"
+       id="text6243"><tspan
+         sodipodi:role="line"
+         id="tspan6239"
+         x="140"
+         y="1022.5197"
+         style="font-size:5.33333349px;line-height:0">Wide FWD</tspan><tspan
+         sodipodi:role="line"
+         x="140"
+         y="1032.4805"
+         style="font-size:5.33333349px;line-height:0"
+         id="tspan6241">(60m, 120°)</tspan></text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer3"
+     inkscape:label="forward-side"
+     style="display:inline"
+     transform="translate(0,-922.51966)">
+    <path
+       d="m 175.17541,1049.8817 a 80,80 0 0 1 -41.36595,45.143 80,80 0 0 1 -61.171073,2.6708 L 100,1022.5201 Z"
+       sodipodi:end="1.9198622"
+       sodipodi:start="0.34906585"
+       sodipodi:ry="80"
+       sodipodi:rx="80"
+       sodipodi:cy="1022.5201"
+       sodipodi:cx="100"
+       sodipodi:type="arc"
+       id="path6175"
+       style="opacity:1;fill:#008800;fill-opacity:0.26666668;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+    <path
+       style="opacity:1;fill:#008800;fill-opacity:0.26666668;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path6179"
+       sodipodi:type="arc"
+       sodipodi:cx="100"
+       sodipodi:cy="1022.5201"
+       sodipodi:rx="80"
+       sodipodi:ry="80"
+       sodipodi:start="4.3633231"
+       sodipodi:end="5.9341195"
+       d="m 72.638386,947.34467 a 80,80 0 0 1 61.171074,2.67079 80,80 0 0 1 41.36595,45.14301 L 100,1022.5201 Z" />
+    <text
+       id="text6264"
+       y="1082.5197"
+       x="110"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none"
+       xml:space="preserve"><tspan
+         style="font-size:5.33333349px;line-height:0"
+         y="1082.5197"
+         x="110"
+         id="tspan6260"
+         sodipodi:role="line">Side FWD</tspan><tspan
+         id="tspan6262"
+         style="font-size:5.33333349px;line-height:0"
+         y="1092.4805"
+         x="110"
+         sodipodi:role="line">(80m, 90°)</tspan></text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer4"
+     inkscape:label="rear-side"
+     transform="translate(0,-922.51966)"
+     style="display:inline">
+    <path
+       style="opacity:1;fill:#ff0000;fill-opacity:0.26666667;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path6182"
+       sodipodi:type="arc"
+       sodipodi:cx="100"
+       sodipodi:cy="1022.5201"
+       sodipodi:rx="100"
+       sodipodi:ry="100"
+       sodipodi:start="1.8325957"
+       sodipodi:end="3.1852259"
+       d="M 74.118097,1119.1127 A 100,100 0 0 1 0.09517791,1018.1581 L 100,1022.5201 Z" />
+    <path
+       d="M 0.09517794,1026.882 A 100,100 0 0 1 74.118096,925.9275 L 100,1022.5201 Z"
+       sodipodi:end="4.4505896"
+       sodipodi:start="3.0979594"
+       sodipodi:ry="100"
+       sodipodi:rx="100"
+       sodipodi:cy="1022.5201"
+       sodipodi:cx="100"
+       sodipodi:type="arc"
+       id="path6184"
+       style="opacity:1;fill:#ff0000;fill-opacity:0.26666667;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none"
+       x="40"
+       y="1072.5197"
+       id="text6273"><tspan
+         sodipodi:role="line"
+         id="tspan6269"
+         x="40"
+         y="1072.5197"
+         style="font-size:5.33333349px;line-height:0">Side rear</tspan><tspan
+         sodipodi:role="line"
+         x="40"
+         y="1082.4805"
+         style="font-size:5.33333349px;line-height:0"
+         id="tspan6271">(100m)</tspan></text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer5"
+     inkscape:label="rear"
+     transform="translate(0,-922.51966)"
+     style="display:inline">
+    <path
+       style="opacity:1;fill:#880088;fill-opacity:0.26666667;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path6189"
+       sodipodi:type="arc"
+       sodipodi:cx="100"
+       sodipodi:cy="1022.5201"
+       sodipodi:rx="50"
+       sodipodi:ry="50"
+       sodipodi:start="2.0943951"
+       sodipodi:end="4.1887902"
+       d="m 75,1065.8214 a 50,50 0 0 1 -25,-43.3013 50,50 0 0 1 25,-43.30129 l 25,43.30129 z" />
+    <text
+       id="text6282"
+       y="1022.5197"
+       x="70"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:0;font-family:sans-serif;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none"
+       xml:space="preserve"><tspan
+         style="font-size:5.33333349px;line-height:0"
+         y="1022.5197"
+         x="70"
+         id="tspan6278"
+         sodipodi:role="line">Rear</tspan><tspan
+         id="tspan6280"
+         style="font-size:5.33333349px;line-height:0"
+         y="1032.4805"
+         x="70"
+         sodipodi:role="line">(50m)</tspan></text>
+  </g>
+  <g
+     inkscape:label="vehicle"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-922.51965)">
+    <rect
+       style="opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="rect6163"
+       width="5"
+       height="2"
+       x="97.5"
+       y="1021.5197"
+       rx="0.5"
+       ry="0.5" />
+  </g>
+</svg>
