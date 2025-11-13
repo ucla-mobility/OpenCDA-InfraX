@@ -1,0 +1,734 @@
+description: 'Copyright 2021 <UCLA Mobility Lab>
+
+  Author: Zhaoliang Zheng <zhz03@g.ucla.edu>
+
+  Content: This is the template configuration files in Town06'
+file_save: false
+output_directory: .
+world:
+  sync_mode: true
+  town: Town03
+  client_port: 2000
+  fixed_delta_seconds: 0.1
+  seed: 0
+  spectator_pos:
+  - 8.240691
+  - 3.388517
+  - 104.493065
+  - -90
+  - 90
+  - 0
+  time_period: 180
+  weather:
+    sun_altitude_angle: 90
+    cloudiness: 0
+    precipitation: 0
+    precipitation_deposits: 0
+    wind_intensity: 0
+    fog_density: 0
+    fog_distance: 0
+    fog_falloff: 0
+    wetness: 0
+  current_time: '2025_05_21_17_29_14'
+  frame_rate: 10
+  data_dump_path: ./roundabout_town03_med
+rsu_base:
+  sensors:
+    cameras:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 20
+      custom_enable: false
+      custom_camera_name: &id001
+      - stereo-zed
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - -21.21
+        - 90.0
+        - 0.0
+      parameters:
+      - image_size_x: 800
+        image_size_y: 600
+        fov: 120
+      save:
+      - 0
+      save_path: /home/zzl/zhaoliang/zhz03_github/Multi-Mod_Sensor_Config_Lib/code/camera_img
+    lidars:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_lidar_name: &id002
+      - ouster-64
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - channels: 32
+        range: 100.0
+        points_per_second: 1000000
+        rotation_frequency: 10.0
+      save: 0
+      save_path: /home/zzl/zhaoliang/zhz03_github/Multi-Mod_Sensor_Config_Lib/data/lidar_pcd
+    radars:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 20
+      custom_enable: false
+      custom_radar_name: &id003
+      - SRIR144V3
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - channels: 32
+        range: 40.0
+        points_per_second: 10000
+        horizontal_fov: 35
+        vertical_fov: 20
+      save: 0
+      save_path: /home/zzl/zhaoliang/zhz03_github/Multi-Mod_Sensor_Config_Lib/data/radar_pcd
+bg_veh_base:
+  spawn_position:
+  - 12.0
+  - 192.31
+  - 0.3
+  - 0
+  - -90
+  - 0
+  destination:
+  - 67.12
+  - 150.2
+  - 1.0
+  class: car
+  model_index: 0
+  color: defualt
+  autopilot: true
+  auto_lane_change: false
+  ignore_lights_percentage: 0
+  ignore_signs_percentage: 0
+  distance_to_leading_vehicle: 5
+  ignore_vehicles_percentage: 0
+  speed_perc: -50
+  route: &id004
+  - - 12.0
+    - 192.31
+    - 0.3
+  - - 67.12
+    - 150.2
+    - 1.0
+bg_ped_base:
+  ai_control: false
+  spawn_position:
+  - 12.0
+  - 192.31
+  - 0.3
+  - 0
+  - -90
+  - 0
+  destination:
+  - 67.12
+  - 150.2
+  - 1.0
+  model_index: 0
+  speed: 1.4
+rsu_list:
+- sensors:
+    cameras:
+      attached: None
+      visualize: []
+      num: 8
+      frame_rate: 10
+      custom_enable: false
+      custom_camera_name: *id001
+      positions:
+      - - -5.539355
+        - 6.799201
+        - 6.447232
+        - -16.727903
+        - 93.812874
+        - 0.0
+      - - -5.539355
+        - 6.799201
+        - 6.447232
+        - -16.727903
+        - 3.812874
+        - 0.0
+      - - -5.539355
+        - 6.799201
+        - 6.447232
+        - -16.727903
+        - -176.187126
+        - 0.0
+      - - -5.539355
+        - 6.799201
+        - 6.447232
+        - -16.727903
+        - -86.187126
+        - 0.0
+      - - -1.596879
+        - -5.835021
+        - 6.558353
+        - -12.448634
+        - -90.655807
+        - 0.0
+      - - -1.596879
+        - -5.835021
+        - 6.558353
+        - -12.448634
+        - -0.655807
+        - 0.0
+      - - -1.596879
+        - -5.835021
+        - 6.558353
+        - -12.448634
+        - 89.344193
+        - 0.0
+      - - -1.596879
+        - -5.835021
+        - 6.558353
+        - -12.448634
+        - 179.344193
+        - 0.0
+      parameters:
+      - image_size_x: 1920
+        image_size_y: 1080
+        fov: 120
+      - image_size_x: 1920
+        image_size_y: 1080
+        fov: 120
+      - image_size_x: 1920
+        image_size_y: 1080
+        fov: 120
+      - image_size_x: 1920
+        image_size_y: 1080
+        fov: 120
+      - image_size_x: 1920
+        image_size_y: 1080
+        fov: 120
+      - image_size_x: 1920
+        image_size_y: 1080
+        fov: 120
+      - image_size_x: 1920
+        image_size_y: 1080
+        fov: 120
+      - image_size_x: 1920
+        image_size_y: 1080
+        fov: 120
+      save:
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      save_path: /home/zzl/zhaoliang/zhz03_github/Multi-Mod_Sensor_Config_Lib/code/camera_img
+    lidars:
+      attached: None
+      visualize: []
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_lidar_name: *id002
+      positions:
+      - - -3.453699
+        - -0.017954
+        - 13.30981
+        - 0
+        - 0
+        - 0
+      parameters:
+      - channels: 64
+        range: 100.0
+        points_per_second: 1280000
+        rotation_frequency: 10.0
+      save:
+      - 1
+      save_path: /home/zzl/zhaoliang/zhz03_github/Multi-Mod_Sensor_Config_Lib/data/lidar_pcd
+    radars:
+      attached: None
+      visualize: []
+      num: 8
+      frame_rate: 10
+      custom_enable: false
+      custom_radar_name: *id003
+      positions:
+      - - -5.539355
+        - 6.799201
+        - 6.447232
+        - -16.727903
+        - 93.812874
+        - 0.0
+      - - -5.539355
+        - 6.799201
+        - 6.447232
+        - -16.727903
+        - 3.812874
+        - 0.0
+      - - -5.539355
+        - 6.799201
+        - 6.447232
+        - -16.727903
+        - -176.187126
+        - 0.0
+      - - -5.539355
+        - 6.799201
+        - 6.447232
+        - -16.727903
+        - -86.187126
+        - 0.0
+      - - -1.596879
+        - -5.835021
+        - 6.558353
+        - -12.448634
+        - -90.655807
+        - 0.0
+      - - -1.596879
+        - -5.835021
+        - 6.558353
+        - -12.448634
+        - -0.655807
+        - 0.0
+      - - -1.596879
+        - -5.835021
+        - 6.558353
+        - -12.448634
+        - 89.344193
+        - 0.0
+      - - -1.596879
+        - -5.835021
+        - 6.558353
+        - -12.448634
+        - 179.344193
+        - 0.0
+      parameters:
+      - range: 20.0
+        horizontal_fov: 35
+        vertical_fov: 20
+      - range: 20.0
+        horizontal_fov: 35
+        vertical_fov: 20
+      - range: 20.0
+        horizontal_fov: 35
+        vertical_fov: 20
+      - range: 20.0
+        horizontal_fov: 35
+        vertical_fov: 20
+      - range: 20.0
+        horizontal_fov: 35
+        vertical_fov: 20
+      - range: 20.0
+        horizontal_fov: 35
+        vertical_fov: 20
+      - range: 20.0
+        horizontal_fov: 35
+        vertical_fov: 20
+      - range: 20.0
+        horizontal_fov: 35
+        vertical_fov: 20
+      save:
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      - 1
+      save_path: /home/zzl/zhaoliang/zhz03_github/Multi-Mod_Sensor_Config_Lib/data/radar_pcd
+  id: 125
+  center_pos:
+  - -46.793716
+  - 23.381073
+  - 71.006561
+carla_traffic_manager:
+  sync_mode: true
+  global_distance: 5
+  global_speed_perc: -100
+  set_osm_mode: true
+  auto_lane_change: false
+  ignore_lights_percentage: 0
+  random: true
+  vehicle_list: null
+  range:
+  - - -43.215565
+    - -41.123116
+    - 116.125221
+    - 116.262947
+    - 3
+    - 1
+    - 5
+  - - -90.320038
+    - -66.448021
+    - 24.624617
+    - 29.08309
+    - 3
+    - 1
+    - 5
+  - - -20.71549
+    - 77.552086
+    - 12.932175
+    - 16.548937
+    - 5
+    - 1
+    - 10
+  - - -50.665985
+    - -48.773632
+    - -44.805645
+    - -2.390233
+    - 1
+    - 5
+    - 10
+  - - -45.378975
+    - -44.960098
+    - 40.75
+    - 110.034157
+    - 1
+    - 5
+    - 10
+traffic_manager:
+  sync_mode: true
+  set_osm_mode: true
+  global_distance: 5
+  global_speed_perc: -100
+  auto_lane_change: false
+  ignore_lights_percentage: 0
+  spawn_type: mixed
+  random: true
+  range:
+  - - -5.289144039154053
+    - -5.835875034332275
+    - -28.984359741210938
+    - -117.66686248779297
+    - 1
+    - 6
+    - 10
+  - - -65.25804138183594
+    - -34.726070404052734
+    - -0.9561821818351746
+    - 1.8378100395202637
+    - 6
+    - 1
+    - 2
+  - - 2.7745354175567627
+    - 4.3248515129089355
+    - 36.31135559082031
+    - 114.93087768554688
+    - 1
+    - 6
+    - 10
+  - - -6.406130790710449
+    - 0.7392014861106873
+    - -120.95358276367188
+    - -47.56972885131836
+    - 1
+    - 6
+    - 10
+  - - 32.4758415222168
+    - 46.13682174682617
+    - -8.292753219604492
+    - -3.791301727294922
+    - 6
+    - 2
+    - 2
+  - - 64
+    - 125
+    - -6.292753219604492
+    - -3.791301727294922
+    - 6
+    - 2
+    - 7
+  - - 42.781986236572266
+    - 125.79268646240234
+    - 3.8286428451538086
+    - 7.5266008377075195
+    - 6
+    - 1
+    - 10
+  ped_range: []
+  veh_list:
+  - spawn_position:
+    - 55.043724060058594
+    - -8.1936936378479
+    - 1.5898600816726685
+    - 0
+    - 180
+    - 0
+    destination:
+    - 67.12
+    - 150.2
+    - 1.0
+    class: cyclist
+    model_index: 2
+    color: defualt
+    autopilot: true
+    auto_lane_change: false
+    ignore_lights_percentage: 0
+    ignore_signs_percentage: 0
+    distance_to_leading_vehicle: 5
+    ignore_vehicles_percentage: 0
+    speed_perc: -100
+    route: *id004
+  - spawn_position:
+    - 8.375753402709961
+    - -40.40924835205078
+    - 2.414339542388916
+    - 0
+    - -90
+    - 0
+    destination:
+    - 67.12
+    - 150.2
+    - 1.0
+    class: van
+    model_index: 1
+    color: defualt
+    autopilot: true
+    auto_lane_change: false
+    ignore_lights_percentage: 0
+    ignore_signs_percentage: 0
+    distance_to_leading_vehicle: 5
+    ignore_vehicles_percentage: 0
+    speed_perc: -100
+    route: *id004
+  - spawn_position:
+    - 3.737103223800659
+    - -54.78842544555664
+    - 0.7159035801887512
+    - 0
+    - -90
+    - 0
+    destination:
+    - 67.12
+    - 150.2
+    - 1.0
+    class: truck
+    model_index: 0
+    color: defualt
+    autopilot: true
+    auto_lane_change: false
+    ignore_lights_percentage: 0
+    ignore_signs_percentage: 0
+    distance_to_leading_vehicle: 5
+    ignore_vehicles_percentage: 0
+    speed_perc: -100
+    route: *id004
+  - spawn_position:
+    - 8.260649681091309
+    - -70.49088287353516
+    - 0.326978862285614
+    - 0
+    - -90
+    - 0
+    destination:
+    - 67.12
+    - 150.2
+    - 1.0
+    class: cyclist
+    model_index: 1
+    color: defualt
+    autopilot: true
+    auto_lane_change: false
+    ignore_lights_percentage: 0
+    ignore_signs_percentage: 0
+    distance_to_leading_vehicle: 5
+    ignore_vehicles_percentage: 0
+    speed_perc: -100
+    route: *id004
+  - spawn_position:
+    - -11.408028602600098
+    - 40.58418273925781
+    - 1.9829998016357422
+    - 0
+    - 90
+    - 0
+    destination:
+    - 67.12
+    - 150.2
+    - 1.0
+    class: cyclist
+    model_index: 1
+    color: defualt
+    autopilot: true
+    auto_lane_change: false
+    ignore_lights_percentage: 0
+    ignore_signs_percentage: 0
+    distance_to_leading_vehicle: 5
+    ignore_vehicles_percentage: 0
+    speed_perc: -100
+    route: *id004
+  - spawn_position:
+    - -7.433036804199219
+    - 32.16547393798828
+    - 0.20730184018611908
+    - 0
+    - 90
+    - 0
+    destination:
+    - 67.12
+    - 150.2
+    - 1.0
+    class: truck
+    model_index: 0
+    color: defualt
+    autopilot: true
+    auto_lane_change: false
+    ignore_lights_percentage: 0
+    ignore_signs_percentage: 0
+    distance_to_leading_vehicle: 5
+    ignore_vehicles_percentage: 0
+    speed_perc: -100
+    route: *id004
+  - spawn_position:
+    - -7.016365051269531
+    - 50.12725830078125
+    - 0.3305321931838989
+    - 0
+    - 90
+    - 0
+    destination:
+    - 67.12
+    - 150.2
+    - 1.0
+    class: cyclist
+    model_index: 3
+    color: defualt
+    autopilot: true
+    auto_lane_change: false
+    ignore_lights_percentage: 0
+    ignore_signs_percentage: 0
+    distance_to_leading_vehicle: 5
+    ignore_vehicles_percentage: 0
+    speed_perc: -100
+    route: *id004
+  - spawn_position:
+    - -10.051191329956055
+    - 50.19761276245117
+    - 0.33052852749824524
+    - 0
+    - 90
+    - 0
+    destination:
+    - 67.12
+    - 150.2
+    - 1.0
+    class: truck
+    model_index: 1
+    color: defualt
+    autopilot: true
+    auto_lane_change: false
+    ignore_lights_percentage: 0
+    ignore_signs_percentage: 0
+    distance_to_leading_vehicle: 5
+    ignore_vehicles_percentage: 0
+    speed_perc: -100
+    route: *id004
+  ped_list:
+  - ai_control: true
+    spawn_position:
+    - -20.082178
+    - -108.540215
+    - 0.332742
+    - 0
+    - 90
+    - 0
+    destination:
+    - -62.03413391113281
+    - -12.981066703796387
+    - 2.839431047439575
+    - 0
+    - 90
+    - 0
+    model_index: 0
+    speed: 1.5
+  - ai_control: true
+    spawn_position:
+    - -18.082178
+    - -108.540215
+    - 0.332742
+    - 0
+    - 90
+    - 0
+    destination:
+    - -60.03413391113281
+    - -12.981066703796387
+    - 2.839431047439575
+    - 0
+    - 90
+    - 0
+    model_index: 0
+    speed: 1.2
+  - ai_control: true
+    spawn_position:
+    - -67.295097
+    - -8.542853
+    - 0.648803
+    - 0
+    - 90
+    - 0
+    destination:
+    - -20.082178
+    - -108.540215
+    - 0.332742
+    - 0
+    - 90
+    - 0
+    model_index: 0
+    speed: 1.3
+  - ai_control: true
+    spawn_position:
+    - -19.507091522216797
+    - -83.16644287109375
+    - 5.707428455352783
+    - -90
+    - 0
+    - 0
+    destination:
+    - -46.261711
+    - -13.630586
+    - 1.521948
+    - 0
+    - 180
+    - 0
+    model_index: 0
+    speed: 1.5
+  - ai_control: true
+    spawn_position:
+    - -21.801321029663086
+    - -47.09922409057617
+    - 4.259365558624268
+    - -90
+    - 0
+    - 0
+    - -90
+    - 0
+    - 0
+    destination:
+    - -30.507091522216797
+    - -85.16644287109375
+    - 5.707428455352783
+    - -90
+    - 0
+    - 0
+    model_index: 0
+    speed: 1.2
+current_time: '2025_05_21_17_29_14'
+carla_base: {}

@@ -1,0 +1,521 @@
+description: |-
+  Copyright 2021 <UCLA Mobility Lab>
+  Author: Zhaoliang Zheng <zhz03@g.ucla.edu>
+  Content: This is the template configuration files in Town06
+
+file_save: true # true # The main variable to control if files can be saved
+output_directory: '/media/guest/Extreme SSD/v2x_combined_radar_dataset' # '/media/guest/LidarData/data_dumping2'
+world: # Tested all the parameters in world
+  dataset: "v2xset" # "opv2v", "v2xset", "v2x-infra"
+  sync_mode: true
+  town: 'Town05'
+  client_port: 2000
+  fixed_delta_seconds: &delta 0.1 # frame rate: 1/ delta = 10hz, 0.05 = 20 hz # // TESTED: 0.05, 0.1 
+  seed: 10
+  spectator_pos: [-179.34999084472656, 12.449999809265137, 71.006561, -90.00, 0.00, 0.00] # x=-46.734985, y=21.328648,
+  time_period: 800 # // TESTED: 20, 40
+  weather:
+    sun_altitude_angle: 15 # 90 is the midday and -90 is the midnight # // TESTED: 90, -90
+    cloudiness: 0 # 0 is the clean sky and 100 is the thickest cloud # // TESTED: 0, 50, 100
+    precipitation: 0 # rain, 100 is the heaviest rain # // TESTED: 0, 50, 100
+    precipitation_deposits: 0 # Determines the creation of puddles. Values range from 0 to 100, being 0 none at all and 100 a road completely capped with water.v # // TESTED: 0, 50, 100
+    wind_intensity: 0 # it will influence the rain
+    fog_density: 0 # fog thickness, 100 is the largest  # // TESTED: 0, 50, 100
+    fog_distance: 0  # Fog start distance. Values range from 0 to infinite.
+    fog_falloff: 0 # Density of the fog (as in specific mass) from 0 to infinity. The bigger the value, the more dense and heavy it will be, and the fog will reach smaller heights
+    wetness: 0 
+
+# Define the basic parameters of the CAV
+cav_base: &cav_base
+  id: '1'
+  type: 'vehicle.lincoln.mkz2017'
+  spawn_position: [046.734985, 21.328648, 1.006561, 0.0, 0.0, 0.0]
+  destination: [0.0,0.0,0.0]
+  appearance_config: &cav_appearance_base
+    color: '255,0,0'
+    light:
+      position: False
+      low_beam: False
+      high_beam: False
+      break: False
+  v2x: &cav_v2x
+    enable: true
+    communication_range: 45
+  sensors: &cav_sensor_base # Define sensor parameters, includes camera, lidar, radar
+    cameras: &cav_camera_base
+      visualize: [0] # list [0,1] means index of camera images need to be visualzied.
+      classic_config: 
+        activate: False # if True, then camera configuration will follow the classic camera configuration 
+        config_name: 'opv2v' # option: 'opv2v', 'nuscenes', 'tesla' 
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_camera_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'stereo-zed'
+      positions:
+        - [0.0, 0.0, 2.5, 0.0, 0.0, 0.0]
+      parameters:
+        - image_size_x: 800
+          image_size_y: 600
+          fov: 120
+      save: [0]
+    lidars: &cav_lidar_base
+      visualize: [1]
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_lidar_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'ouster-64'
+      positions:
+        - [0.0, 0.0, 2.0, 0.0, 0.0, 0.0]
+      parameters:
+        - channels: 64 # default: 32
+          range: 120.0 # default: 10.0 
+          points_per_second: 1300000 # default: 56000
+          rotation_frequency: 20.0 # default: 10.0
+          upper_fov: 20.0 # default: 10.0
+          lower_fov: -25.0 # default: -30.0
+          atmosphere_attenuation_rate: 0.004 # default: 0.004
+          dropoff_general_rate: 0.3 # default: 0.45
+          dropoff_intensity_limit: 0.7 # default: 0.8
+          dropoff_zero_intensity: 0.4 # default: 0.4 
+          noise_stddev: 0.02 # default: 0.0
+      save: [0] 
+    radars: &cav_radar_base
+      visualize: 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_radar_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'SRIR144V3' # https://www.renesas.com/us/en/products/rf-products/automotive-radar-sensors/srir144v3-high-resolution-real-time-4d-imaging-radar-system-automotive
+      positions:
+        - [0.0, 0.0, 1.5, 0.0, 0.0, 0.0]
+      parameters:
+        - range: 40.0
+          points_per_second: 10000
+          horizontal_fov: 35
+          vertical_fov: 20
+      save: [0]
+  sensing: &cav_sensing_base # Define sensing parameters, includes perception, localization
+    perception: &cav_perception_base
+      activate: true # when not activated, objects positions will be retreved from server directly
+    localization: &cav_localization_base 
+      activate: False # False is to use the 
+      debug_helper:
+        show_animation: false # wether to show the animation of the trajectory plotting
+  behavior: &cav_behavior_base
+    ignore_traffic_light: false # whether to ignore traffic light
+    collision_time_ahead: 2.0 # used for collision checking    
+    local_planner:
+      debug_trajectory: false
+      debug: false
+  map_manager: &cav_map_manager_base
+    visualize: False
+    activate: false
+  controller: &cav_controller_base
+    type: pid_controller # 'tm': traffic manager or 'controller_type': this has to be exactly the same name as the controller py file
+    args:
+      lat:
+        k_p: 0.75
+        k_d: 0.02
+        k_i: 0.4
+      lon:
+        k_p: 0.37
+        k_d: 0.024
+        k_i: 0.032
+      dynamic: false # whether use dynamic pid setting
+      dt: ${world.fixed_delta_seconds} # this should be equal to your simulation time-step
+      max_brake: 1.0
+      max_throttle: 1.0
+      max_steering: 0.3
+
+# Define the basic parameters of the road side unit
+rsu_base: &rsu_base
+  sensors: &sensors_base
+    cameras: &camera_base
+      attached: None
+      visualize: [0] # list [0,1,2] means index of camera images need to be visualized. 0 means no visualization for camera
+      num: 1 # how many cameras are mounted on the smart infrastructure.
+      frame_rate: 10 # need to modify 
+      custom_enable: false
+      custom_camera_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'stereo-zed'
+      positions: # (x,y,z,pitch,yaw,roll)
+        - [5.74, 36.64, 7.52, -21.21, 90.00, 0.00]
+      parameters: # parameters name is confusing
+        - image_size_x: 800 
+          image_size_y: 600
+          fov: 120
+      save: [0] #[0] # if type(save)==int like 0, then save_path will not be used  
+    lidars: &lidar_base
+      attached: None
+      visualize: [0] # 0 or # [0,1,2]
+      num: 1 # how many lidars are mounted on the smart infrastructure.
+      frame_rate: 20 
+      custom_enable: false # false means to use the default lidar provided by carla, true means to use the custom lidar
+      custom_lidar_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'ouster-64'
+      positions: # position of each lidar sensors
+        - [5.74, 36.64, 7.52, 0.0, 0.00, 0.00]
+      parameters:
+        - channels: 64 # default: 32
+          range: 120.0 # default: 10.0 
+          points_per_second: 1300000 # default: 56000
+          rotation_frequency: 10.0 # default: 10.0
+          # upper_fov: 20.0 # default: 10.0
+          # lower_fov: -25.0 # default: -30.0
+          # atmosphere_attenuation_rate: 0.004 # default: 0.004
+          # dropoff_general_rate: 0.3 # default: 0.45
+          # dropoff_intensity_limit: 0.7 # default: 0.8
+          # dropoff_zero_intensity: 0.4 # default: 0.4 
+          # noise_stddev: 0.02 # default: 0.0
+      save: 0 # if false, then save_path will not be used  
+    radars: &radar_base
+      attached: None
+      visualize: [0]
+      num: 1 # how many radars are mounted on the smart infrastructure.
+      frame_rate: 10
+      custom_enable: false
+      custom_radar_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'SRIR144V3' # https://www.renesas.com/us/en/products/rf-products/automotive-radar-sensors/srir144v3-high-resolution-real-time-4d-imaging-radar-system-automotive
+      positions:
+        - [5.74, 36.64, 7.52, 0.0, 0.00, 0.00]
+      parameters: &radar_param_base
+        - range: 40.0
+          points_per_second: 10000
+          horizontal_fov: 35
+          vertical_fov: 20
+      save: 0 # if false, then save_path will not be used  
+
+bg_veh_base: &bg_veh_base
+  spawn_position: [12.00, 192.31, 0.3, 0, -90, 0]
+  destination: [67.12, 150.2, 1.0]
+  class: 'car' # 'car', 'truck', 'van', 'cyclist', 'bus' # not 'pedestrian'
+  model_index: 0
+  color: 'defualt' # 'defualt', 'random', 'white', 'black', 'red', 'green', 'blue', 'yellow', 'cyan'
+  autopilot: true
+  auto_lane_change: false
+  ignore_lights_percentage: 0 # whether set the traffic ignore traffic lights
+  ignore_signs_percentage: 0 # whether set the traffic ignore traffic signs, 0 is not to ignore, 100 is to ignore
+  distance_to_leading_vehicle: 5 # the distance to the leading vehicle
+  ignore_vehicles_percentage: 0 # whether set the traffic ignore vehicles, 0 is not to ignore, 100 is to ignore
+  #  Carla default speed is 30 km/h, so -100 represents 60 km/h,
+  # and 20 represents 24 km/h
+  speed_perc: 20  
+  route: # if autopilot is false, then route is required
+    - [12.00, 192.31, 0.3]
+    - [67.12, 150.2, 1.0]
+
+bg_ped_base: &bg_ped_base
+  ai_control: false # no ai control means that the pedestrian can go on the traffic road; with ai control, the pedestrian can cross the curb
+  number: 2
+  spawn_position: [12.00, 192.31, 0.3, 0, -90, 0]
+  spawn_position_s: [-58.248814, 2.452211, 0.675224, 0, 0, 0]
+  spawn_position_e: [-60, 1, 0.675224, 0, 0, 0]
+  destination: [67.12, 150.2, 1.0]  
+  dest_dev: 1
+  model_index: 0  # model index of the pedestrian
+  speed: 1.4 # speed of the pedestrian or max speed under ai control
+  speed_dev: 0.4
+
+# =======================================================================
+# The above code is the template configuration
+# The following code is the configuration for the specific scenario
+# =======================================================================
+single_cav_list:
+  - <<: *cav_base
+    id: '1'
+    type: 'default' # 'default' or 'vehicle.lincoln.mkz2017'
+    appearance_config:
+      color: '255,0,0'
+      light:
+        position: False
+        low_beam: False
+        high_beam: False
+        break: False
+    spawn_position: [-159, -4.06, 0.3, 0, 180, 0] # [-45.11556625366211, 114.54661560058594, 1.2751615047454834, -6.38, -81.34, 0.0]
+    destination: [-220, -4.06, 0.3]
+    sensors:
+      <<: *cav_sensor_base
+      # cameras:
+      #   <<: *cav_camera_base
+      #   classic_config: 
+      #     activate: True # if True, then camera configuration will follow the classic camera configuration 
+      #     config_name: 'opv2v' # option: 'opv2v', 'nuscenes', 'tesla'
+      #   visualize: [] # list [0,1] means index of camera images need to be visualzied.
+      #   num: 1
+      #   frame_rate: 10
+      #   positions:
+      #     - [0.0, 0.0, 2.5, 0.0, 0.0, 0.0]
+      #   parameters:
+      #     - image_size_x: 800
+      #       image_size_y: 600
+      #       fov: 100
+      #   save: [1]
+      lidars:
+        <<: *cav_lidar_base
+        visualize: []
+        num: 1
+        save: [1] 
+      radars:
+        <<: *cav_radar_base 
+        visualize: []
+        num: 4
+        positions:
+          - [2.5, 0, 1.0, 0,0,0]
+          - [0.0, 0.3, 1.8, 0,100,0]
+          - [0.0, -0.3, 1.8, 0,-100,0]
+          - [-2.0, 0.0, 1.5, 0,180,0]
+        parameters:
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+        save: [1,1,1,1]
+    controller:
+      type: 'tm'
+      autopilot: true
+      auto_lane_change: false
+      ignore_lights_percentage: 0 # whether set the traffic ignore traffic lights
+      ignore_signs_percentage: 0 # whether set the traffic ignore traffic signs, 0 is not to ignore, 100 is to ignore
+      distance_to_leading_vehicle: 5 # the distance to the leading vehicle
+      ignore_vehicles_percentage: 0 # whether set the traffic ignore vehicles, 0 is not to ignore, 100 is to ignore
+      #  Carla default speed is 30 km/h, so -100 represents 60 km/h,
+      # and 20 represents 24 km/h
+      speed_perc: 20  
+      route: # if autopilot is false, then route is required
+        - [12.00, 192.31, 0.3]
+        - [67.12, 150.2, 1.0]
+  - <<: *cav_base
+    id: '2'
+    type: 'default' # 'default' or 'vehicle.lincoln.mkz2017'
+    appearance_config:
+      color: '255,0,0'
+      light:
+        position: False
+        low_beam: False
+        high_beam: False
+        break: False
+    spawn_position: [-191.5, -33, 0.6, 0, 90, 0] # [-45.11556625366211, 114.54661560058594, 1.2751615047454834, -6.38, -81.34, 0.0]
+    destination: [-191.5, 50, 0.6]
+    sensors:
+      <<: *cav_sensor_base
+      # cameras:
+      #   <<: *cav_camera_base
+      #   classic_config: 
+      #     activate: True # if True, then camera configuration will follow the classic camera configuration 
+      #     config_name: 'opv2v' # option: 'opv2v', 'nuscenes', 'tesla'
+      #   visualize: [] # list [0,1] means index of camera images need to be visualzied.
+      #   num: 1
+      #   frame_rate: 10
+      #   positions:
+      #     - [0.0, 0.0, 2.5, 0.0, 0.0, 0.0]
+      #   parameters:
+      #     - image_size_x: 800
+      #       image_size_y: 600
+      #       fov: 100
+      #   save: [1]
+      lidars:
+        <<: *cav_lidar_base
+        visualize: []
+        num: 1
+        save: [1] 
+      radars:
+        <<: *cav_radar_base 
+        visualize: []
+        num: 4
+        positions:
+          - [2.5, 0, 1.0, 0,0,0]
+          - [0.0, 0.3, 1.8, 0,100,0]
+          - [0.0, -0.3, 1.8, 0,-100,0]
+          - [-2.0, 0.0, 1.5, 0,180,0]
+        parameters:
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+        save: [1,1,1,1]
+    controller:
+      type: 'tm'
+      autopilot: true
+      auto_lane_change: false
+      ignore_lights_percentage: 0 # whether set the traffic ignore traffic lights
+      ignore_signs_percentage: 0 # whether set the traffic ignore traffic signs, 0 is not to ignore, 100 is to ignore
+      distance_to_leading_vehicle: 5 # the distance to the leading vehicle
+      ignore_vehicles_percentage: 0 # whether set the traffic ignore vehicles, 0 is not to ignore, 100 is to ignore
+      #  Carla default speed is 30 km/h, so -100 represents 60 km/h,
+      # and 20 represents 24 km/h
+      speed_perc: 20  
+      route: # if autopilot is false, then route is required
+        - [12.00, 192.31, 0.3]
+        - [67.12, 150.2, 1.0]
+        
+rsu_list: # define the list of road side units
+  - <<: *rsu_base
+    id: '-126'   # str: number should be <0, represent this is infra, infra will need to assign a unique id to each rsu
+    center_pos: [-179.34999084472656, 12.449999809265137, 0.00]
+    sensors:
+      <<: *sensors_base
+      # cameras:
+      #   <<: *camera_base
+      #   visualize: [] # list [0,1,2] means index of camera images need to be visualized. 0 means no visualization for camera
+      #   num: 4 # how many cameras are mounted on the smart infrastructure.
+      #   positions:
+      #     - [-176.84999084472656, 12.449999809265137, 4.5, -34.99999237060547, 0, 0]
+      #     - [-179.34999084472656, 12.75, 5.299999713897705, -34.99999237060547, 100.00003051757812, 0]
+      #     - [-179.34999084472656, 12.149999618530273, 5.299999713897705, -34.99999237060547, -100.00001525878906, 0]
+      #     - [-181.34999084472656, 12.449999809265137, 5.0, -34.99999237060547, -179.99996948242188, 0]
+      #   parameters:
+      #     - image_size_x: 800
+      #       image_size_y: 600
+      #       fov: 100
+      #     - image_size_x: 800
+      #       image_size_y: 600
+      #       fov: 100
+      #     - image_size_x: 800
+      #       image_size_y: 600
+      #       fov: 100
+      #     - image_size_x: 800
+      #       image_size_y: 600
+      #       fov: 100
+      #   frame_rate: 10 # // TESTED: 10, 20 
+      #   save: [1,1,1,1] # // TESTED: [0], [1]
+      lidars:
+        <<: *lidar_base
+        visualize: [] 
+        frame_rate: 10 # // TESTED: 10
+        num: 1 # how many cameras are mounted on the smart infrastructure.
+        positions:
+          - [-179.34999084472656, 12.449999809265137, 3.5, 0, 0, 0]
+        parameters:
+          - channels: 64 # default: 32
+            range: 100.0 # default: 10.0 
+            points_per_second: 1000000 # default: 56000
+            rotation_frequency: 10.0 # default: 10.0
+        save: [1]
+      radars: 
+        <<: *radar_base 
+        num: 4
+        positions:
+          - [-176.84999084472656, 12.449999809265137, 4.5, 0, 0, 0]
+          - [-179.34999084472656, 12.75, 5.299999713897705, 0, 100.00003051757812, 0]
+          - [-179.34999084472656, 12.149999618530273, 5.299999713897705, 0, -100.00001525878906, 0]
+          - [-181.34999084472656, 12.449999809265137, 5.0, 0, -179.99996948242188, 0]
+        parameters:
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+          - range: 150.0
+            horizontal_fov: 120
+            vertical_fov: 40
+            points_per_second: 200000
+        save: [1,1,1,1]
+          
+# define the background traffic control by carla
+carla_traffic_manager:
+  sync_mode: true # has to be same as the world setting
+  global_distance: 5 # the minimum distance in meters that vehicles have to keep with the rest
+  # Sets the difference the vehicle's intended speed and its current speed limit.
+  #  Carla default speed is 30 km/h, so -100 represents 60 km/h,
+  # and 20 represents 24 km/h, -30 means (1 + 0.3) * default speed
+  global_speed_perc: -10
+  set_osm_mode: true # Enables or disables the OSM mode.
+  auto_lane_change: true
+  ignore_lights_percentage: 0 # whether set the traffic ignore traffic lights
+  random: true # whether to random select vehicles' color and model
+  vehicle_list: ~  # a number or a list  # define in each scenario. If set to ~, then the vehicles be spawned in a certain range
+  # Used only when vehicle_list is ~
+  # x_min, x_max, y_min, y_max, x_step, y_step, vehicle_num
+  range:
+    # - [-170, -150, -4.1, 6.5, 15, 3.5, 10]
+    - [-260, -210, -4.1, 6.5, 15, 3.5, 10]
+    - [-195, -184.5, -50, -20, 3.5, 10, 10]
+
+traffic_manager:
+  sync_mode: true
+  set_osm_mode: true # Enables or disables the OSM mode.
+  # =================
+  global_distance: 5 # the minimum distance in meters that vehicles have to keep with the rest
+  # Sets the difference the vehicle's intended speed and its current speed limit.
+  #  Carla default speed is 30 km/h, so -100 represents 60 km/h,
+  # and 20 represents 24 km/h, -30 means (1 + 0.3) * default speed
+  global_speed_perc: -10
+  set_osm_mode: true # Enables or disables the OSM mode.
+  auto_lane_change: true
+  ignore_lights_percentage: 0 # whether set the traffic ignore traffic lights
+  # =================
+  spawn_type: 'range' #range, list, mixed
+  # Used only when spawn_type is 'range' 
+  # x_min, x_max, y_min, y_max, x_step, y_step, vehicle_num
+  random: true # whether to random select vehicles' color and model
+  range: # [] or - [x_min,x_max,y_min,y_max,x_step,y_step,vehicle_num]
+    # - [-170, -150, -4.1, 6.5, 15, 3.5, 10]
+    - [-260, -210, -4.1, 6.5, 15, 15, 10]
+    - [-195, -184.5, -50, -20, 15, 15, 10]
+    
+  # 'list': use the veh_list and ped_list below; 
+  # 'range': generate vehicles and pedestrains by range 
+  # 'mixed': generate vehicles and pedestrains by range and list
+  ped_range: [] # [] or bg_ped_base
+    # - <<: *bg_ped_base
+    #   ai_control: true
+    #   number_min: 2
+    #   number_max: 7
+    #   spawn_position_s: [-60, 1, 0.675224, 0, 0, 0] # corner 1 
+    #   spawn_position_e: [-58.248814, 2.452211, 0.675224, 0, 0, 0] # corner 2 # make sure there is no object in this area
+    #   destination: [-36.775173, 3.253091, 1.030182, 0, 0, 0]
+    #   dest_dev: 3
+    #   model_index: 5 # 5 - 3 < model index < 5 + 3 randomly select around model index from 0 - 14
+    #   speed: 1.5
+    #   speed_dev: 0.4
+    # - <<: *bg_ped_base
+    #   ai_control: true
+    #   number_min: 2
+    #   number_max: 2
+    #   spawn_position_s: [-61.55124282836914, -4.504062175750732, 1.458730, 0, -180, 0]
+    #   spawn_position_e: [-57.86287307739258, -2.7705883979797363, 1.458730, 0, -180, 0]
+    #   destination: [-28.412431716918945, 4.3320136070251465, 1.334728, 0, -180, 0]
+    #   dest_dev: 2
+    #   model_index: 7
+    #   speed: 1.2 # less than 3
+    #   speed_dev: 0.6
+
+  veh_list: ~
+  ped_list: ~
+
+
+
+
