@@ -1,0 +1,20 @@
+site_name: OpenCDA-Infra
+site_url: https://zhz03.github.io/OpenCDA-Infra
+repo_url: https://github.com/zhz03/OpenCDA-Infra
+repo_name: zhz03/OpenCDA-Infra
+theme:
+  name: readthedocs # readthedocs # material
+  language: en
+  
+nav:
+- Getting Started:
+  - OpenCDA-Infra Home: index.md
+  - Installation: install.md
+  - Quick Start: quick_start.md
+- User Tutorial:
+  - Tutorial Overview: tutorial_overview.md
+  - World Configuration: world_config.md
+  - Sensor Configuration: sensor_config.md
+  - Traffic Generation: traffic_gen.md
+- Additional Information:
+  - About Us: about.md
