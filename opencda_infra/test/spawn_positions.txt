@@ -1,0 +1,15 @@
+Town 3: X-intersection
+Spectator Position:
+transform: Transform(Location(x=-65.240265, y=0.695107, z=6.005262), Rotation(pitch=-15.594509, yaw=175.841858, roll=0.000000))
+map_name: Carla/Maps/Town03
+Spawn position
+transform: Transform(Location(x=-99.695427, y=-3.048825, z=0.538799), Rotation(pitch=6.651941, yaw=-9.204113, roll=0.000010))
+map_name: Carla/Maps/Town03
+
+Town 6: 4 way intersection
+Spectator Position:
+transform: Transform(Location(x=3.959339, y=36.811417, z=6.085459), Rotation(pitch=-4.538633, yaw=90.799942, roll=0.000134))
+map_name: Carla/Maps/Town06
+Spawn Position:
+transform: Transform(Location(x=6.636967, y=67.641373, z=2.381861), Rotation(pitch=0.653608, yaw=-86.674042, roll=0.000153))
+map_name: Carla/Maps/Town06
