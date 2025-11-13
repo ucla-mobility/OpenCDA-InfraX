@@ -1,0 +1,432 @@
+description: |-
+  Copyright 2021 <UCLA Mobility Lab>
+  Author: Zhaoliang Zheng <zhz03@g.ucla.edu>
+  Content: This is the template configuration files in Town06
+
+file_save: true # true # The main variable to control if files can be saved
+output_directory: '/media/guest/pred_1/4_cam_weather' # '/media/guest/LidarData/data_dumping2'
+world: # Tested all the parameters in world
+  sync_mode: true
+  town: 'Town05'
+  client_port: 2000
+  fixed_delta_seconds: &delta 0.1 # frame rate: 1/ delta = 10hz, 0.05 = 20 hz # // TESTED: 0.05, 0.1 
+  seed: 10
+  spectator_pos: [-54.76316452026367, -93.92361450195312, 54.50129699707031, -90.00, 90.00, 0.00]
+  time_period: 300 # // TESTED: 20, 40
+  weather:
+    sun_altitude_angle: 90 # 90 is the midday and -90 is the midnight # // TESTED: 90, -90
+    cloudiness: 100 # 0 is the clean sky and 100 is the thickest cloud # // TESTED: 0, 50, 100
+    precipitation: 100 # rain, 100 is the heaviest rain # // TESTED: 0, 50, 100
+    precipitation_deposits: 100 # Determines the creation of puddles. Values range from 0 to 100, being 0 none at all and 100 a road completely capped with water.v # // TESTED: 0, 50, 100
+    wind_intensity: 100 # it will influence the rain
+    fog_density: 100 # fog thickness, 100 is the largest  # // TESTED: 0, 50, 100
+    fog_distance: 0  # Fog start distance. Values range from 0 to infinite.
+    fog_falloff: 0 # Density of the fog (as in specific mass) from 0 to infinity. The bigger the value, the more dense and heavy it will be, and the fog will reach smaller heights
+    wetness: 100 
+
+# Define the basic parameters of the road side unit
+rsu_base: &rsu_base
+  sensors: &sensors_base
+    cameras: &camera_base
+      attached: None
+      visualize: [0] # list [0,1,2] means index of camera images need to be visualized. 0 means no visualization for camera
+      num: 1 # how many cameras are mounted on the smart infrastructure.
+      frame_rate: 20 # need to modify 
+      custom_enable: false
+      custom_camera_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'stereo-zed'
+      positions: # (x,y,z,pitch,yaw,roll)
+        - [5.74, 36.64, 7.52, -21.21, 90.00, 0.00]
+      parameters: # parameters name is confusing
+        - image_size_x: 800 
+          image_size_y: 600
+          fov: 120
+      save: [0] #[0] # if type(save)==int like 0, then save_path will not be used  
+    lidars: &lidar_base
+      attached: None
+      visualize: [0] # 0 or # [0,1,2]
+      num: 1 # how many lidars are mounted on the smart infrastructure.
+      frame_rate: 10 
+      custom_enable: false # false means to use the default lidar provided by carla, true means to use the custom lidar
+      custom_lidar_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'ouster-64'
+      positions: # position of each lidar sensors
+        - [5.74, 36.64, 7.52, 0.0, 0.00, 0.00]
+      parameters:
+        - channels: 32 # default: 32
+          range: 100.0 # default: 10.0 
+          points_per_second: 1000000 # default: 56000
+          rotation_frequency: 10.0 # default: 10.0
+          # upper_fov: 20.0 # default: 10.0
+          # lower_fov: -25.0 # default: -30.0
+          # atmosphere_attenuation_rate: 0.004 # default: 0.004
+          # dropoff_general_rate: 0.3 # default: 0.45
+          # dropoff_intensity_limit: 0.7 # default: 0.8
+          # dropoff_zero_intensity: 0.4 # default: 0.4 
+          # noise_stddev: 0.02 # default: 0.0
+      save: [0] # if false, then save_path will not be used  
+    radars: &radar_base
+      attached: None
+      visualize: [0]
+      num: 1 # how many radars are mounted on the smart infrastructure.
+      frame_rate: 10 
+      custom_enable: false
+      custom_radar_name: # only when custom_enable == true it be access: ('ouster-64','rs-ruby-128')
+        - 'SRIR144V3' # https://www.renesas.com/us/en/products/rf-products/automotive-radar-sensors/srir144v3-high-resolution-real-time-4d-imaging-radar-system-automotive
+      positions:
+        - [5.74, 36.64, 7.52, 0.0, 0.00, 0.00]
+      parameters: &radar_param_base
+        - channels: 32
+          range: 40.0
+          points_per_second: 120000
+          horizontal_fov: 35
+          vertical_fov: 20
+      save: [0] # if false, then save_path will not be used  
+
+bg_veh_base: &bg_veh_base
+  spawn_position: [12.00, 192.31, 0.3, 0, -90, 0]
+  destination: [67.12, 150.2, 1.0]
+  class: 'car' # 'car', 'truck', 'van', 'cyclist', 'bus' # not 'pedestrian'
+  model_index: 0
+  color: 'defualt' # 'defualt', 'random', 'white', 'black', 'red', 'green', 'blue', 'yellow', 'cyan'
+  autopilot: true
+  auto_lane_change: false
+  ignore_lights_percentage: 0 # whether set the traffic ignore traffic lights
+  ignore_signs_percentage: 0 # whether set the traffic ignore traffic signs, 0 is not to ignore, 100 is to ignore
+  distance_to_leading_vehicle: 5 # the distance to the leading vehicle
+  ignore_vehicles_percentage: 0 # whether set the traffic ignore vehicles, 0 is not to ignore, 100 is to ignore
+  #  Carla default speed is 30 km/h, so -100 represents 60 km/h,
+  # and 20 represents 24 km/h
+  speed_perc: -50  
+  route: # if autopilot is false, then route is required
+    - [12.00, 192.31, 0.3]
+    - [67.12, 150.2, 1.0]
+
+bg_ped_base: &bg_ped_base
+  ai_control: false # no ai control means that the pedestrian can go on the traffic road; with ai control, the pedestrian can cross the curb
+  number: 2
+  spawn_position: [12.00, 192.31, 0.3, 0, -90, 0]
+  spawn_position_s: [-58.248814, 2.452211, 0.675224, 0, 0, 0]
+  spawn_position_e: [-60, 1, 0.675224, 0, 0, 0]
+  destination: [67.12, 150.2, 1.0]  
+  dest_dev: 1
+  model_index: 0  # model index of the pedestrian
+  speed: 1.4 # speed of the pedestrian or max speed under ai control
+  speed_dev: 0.4
+
+rsu_list: # define the list of road side units
+  - <<: *rsu_base
+    id: '-125'
+    center_pos: [-54.76316452026367, -93.92361450195312, 0.00]
+    sensors:
+      <<: *sensors_base
+      cameras:
+        <<: *camera_base
+        visualize: [] # list [0,1,2] means index of camera images need to be visualized. 0 means no visualization for camera
+        num: 4 # how many cameras are mounted on the smart infrastructure.
+        positions:
+          - [-62.499355, -101.658455, 4.627339, -28.998079, 60.328217, 0.00]
+          - [-39.131927, -101.100708, 4.195598, -29.260864, 150.102631, 0.00]
+          - [-39.778214, -78.354973, 4.275070, -30.612024, -120.719223, 0.00]
+          - [-61.108799, -78.286362, 4.541228, -29.710665, -30.432396, 0.00]
+        parameters:
+          - image_size_x: 800
+            image_size_y: 600
+            fov: 90
+          - image_size_x: 800
+            image_size_y: 600
+            fov: 90
+          - image_size_x: 800
+            image_size_y: 600
+            fov: 90
+          - image_size_x: 800
+            image_size_y: 600
+            fov: 90
+        frame_rate: 10 # // TESTED: 10, 20 
+        save: [1,1,1,1] # // TESTED: [0], [1]
+      lidars:
+        <<: *lidar_base
+        visualize: [] 
+        frame_rate: 10 # // TESTED: 10
+        num: 1 # how many cameras are mounted on the smart infrastructure.
+        positions:
+          - [-39.778214, -78.354973, 4.275070, -30.612024, -132.719223, 0.00]
+        parameters:
+          - channels: 64 # default: 32
+            range: 100.0 # default: 10.0 
+            points_per_second: 1000000 # default: 56000
+            rotation_frequency: 10.0 # default: 10.0
+        save: [1]
+      radars: 
+        <<: *radar_base 
+        visualize: [] 
+        positions:
+          - [-61.889827728271484, 20.25143814086914, 1.047931, 0.0, 181.00, 0.00]
+        parameters:
+          - range: 50.0
+            points_per_second: 120000
+            horizontal_fov: 35
+            vertical_fov: 20
+        save: [0]
+  # - <<: *rsu_base
+  #   id: '-126'   # str: number should be <0, represent this is infra, infra will need to assign a unique id to each rsu
+  #   center_pos: [-32, 28.0, 0.00]
+  #   sensors:
+  #     <<: *sensors_base
+  #     cameras:
+  #       <<: *camera_base
+  #       visualize: [] # list [0,1,2] means index of camera images need to be visualized. 0 means no visualization for camera
+  #       num: 2 # how many cameras are mounted on the smart infrastructure.
+  #       positions:
+  #         - [-32.24207305908203, 28.11884307861328, 5.372889518737793, -27.683929443359375, -162.25100708007812, 9.207586117554456e-05]
+  #         - [-31.57906723022461, 27.980175018310547, 5.426804065704346, -28.6546630859375, 6.979598522186279, 0.00010957654740195721]
+  #       parameters:
+  #         - image_size_x: 1920
+  #           image_size_y: 1080
+  #           fov: 90
+  #         - image_size_x: 1920
+  #           image_size_y: 1080
+  #           fov: 90
+  #       frame_rate: 10 # // TESTED: 10, 20 
+  #       save: [1,1] # // TESTED: [0], [1]
+  #     lidars:
+  #       <<: *lidar_base
+  #       visualize: [] 
+  #       frame_rate: 10 # // TESTED: 10
+  #       num: 1 # how many cameras are mounted on the smart infrastructure.
+  #       positions:
+  #         - [-32.52262878417969, 20.264415740966797, 3.9358439445495605, 0, 0, 0]
+  #       parameters:
+  #         - channels: 64 # default: 32
+  #           range: 100.0 # default: 10.0 
+  #           points_per_second: 1000000 # default: 56000
+  #           rotation_frequency: 10.0 # default: 10.0
+  #       save: [1]
+  #     radars: 
+  #       <<: *radar_base 
+  #       visualize: [0]
+  #       positions:
+  #         - [-32.52262878417969, 20.264415740966797, 1.0358439445495605, 0, 90.0, 0]
+  #       parameters:
+  #         - range: 50.0
+  #           points_per_second: 120000
+  #           horizontal_fov: 35
+  #           vertical_fov: 20
+  #       save: [1]
+
+          
+# define the background traffic control by carla
+carla_traffic_manager:
+  sync_mode: true # has to be same as the world setting
+  global_distance: 5 # the minimum distance in meters that vehicles have to keep with the rest
+  # Sets the difference the vehicle's intended speed and its current speed limit.
+  #  Carla default speed is 30 km/h, so -100 represents 60 km/h,
+  # and 20 represents 24 km/h, -30 means (1 + 0.3) * default speed
+  global_speed_perc: -100
+  set_osm_mode: true # Enables or disables the OSM mode.
+  auto_lane_change: false
+  ignore_lights_percentage: 0 # whether set the traffic ignore traffic lights
+  random: true # whether to random select vehicles' color and model
+  vehicle_list: ~  # a number or a list  # define in each scenario. If set to ~, then the vehicles be spawned in a certain range
+  # Used only when vehicle_list is ~
+  # x_min, x_max, y_min, y_max, x_step, y_step, vehicle_num
+  range:
+    - [-95.38190460205078, -46.3194580078125, -146.3656463623047, -104.98357391357422, 3, 3, 10]
+    - [-36.24966049194336, 17.45391082763672, -95.57058715820312, -85.25151062011719, 3, 2, 10]
+    - [-111.48075103759766, -65.89879608154297, -94.87006378173828, -83.88212585449219, 3, 2, 10]
+    - [-55.16172790527344, -43.0394287109375, -67.45796203613281, -13.60569953918457, 2, 3, 10]
+
+traffic_manager:
+  sync_mode: true
+  set_osm_mode: true # Enables or disables the OSM mode.
+  # =================
+  global_distance: 5 # the minimum distance in meters that vehicles have to keep with the rest
+  # Sets the difference the vehicle's intended speed and its current speed limit.
+  #  Carla default speed is 30 km/h, so -100 represents 60 km/h,
+  # and 20 represents 24 km/h, -30 means (1 + 0.3) * default speed
+  global_speed_perc: -100
+  set_osm_mode: true # Enables or disables the OSM mode.
+  auto_lane_change: false
+  ignore_lights_percentage: 0 # whether set the traffic ignore traffic lights
+  # =================
+  spawn_type: 'mixed' #range, list, mixed
+  # Used only when spawn_type is 'range' 
+  # x_min, x_max, y_min, y_max, x_step, y_step, vehicle_num
+  random: true # whether to random select vehicles' color and model
+  range: # [] or - [x_min,x_max,y_min,y_max,x_step,y_step,vehicle_num]
+    - [-95.38190460205078, -46.3194580078125, -146.3656463623047, -104.98357391357422, 3, 3, 10]
+    - [-36.24966049194336, 17.45391082763672, -95.57058715820312, -85.25151062011719, 3, 2, 10]
+    - [-111.48075103759766, -65.89879608154297, -94.87006378173828, -83.88212585449219, 3, 2, 10]
+    - [-55.16172790527344, -43.0394287109375, -67.45796203613281, -13.60569953918457, 2, 3, 10]
+  ped_range: []
+  # 'list': use the veh_list and ped_list below; 
+  # 'range': generate vehicles and pedestrains by range 
+  # 'mixed': generate vehicles and pedestrains by range and list
+  ped_list: 
+    - <<: *bg_ped_base
+      ai_control: true
+      spawn_position: [-36.66790008544922, -81.2417984008789, 0.8389403820037842, 0, 0, 0]
+      destination: [-40.88473892211914, -103.71238708496094, 1.076826572418213, 0, 0, 0]
+      model_index: 0
+      speed: 1.5
+    - <<: *bg_ped_base
+      ai_control: true
+      spawn_position: [-35.63431930541992, -99.0658187866211, 1.5589203834533691, 0, 0, 0]
+      destination: [-38.2037239074707, -80.2914810180664, 1.1166990995407104, 0, 0, 0]
+      model_index: 2
+      speed: 1.5
+    - <<: *bg_ped_base
+      ai_control: true
+      spawn_position: [-62.23563766479492, -102.9984130859375,1.2213717699050903, 0, 0, 0]
+      destination: [-41.27147674560547, -100.53419494628906, 1.221377968788147, 0, 0, 0]
+      model_index: 4
+      speed: 1.5
+    - <<: *bg_ped_base
+      ai_control: true
+      spawn_position: [-38.456905364990234, -100.94551849365234, 1.2213717699050903, 0, 90, 0]
+      destination: [-38.206947326660156, -78.16140747070312, 0.5766065120697021, 0, 90, 0]
+      model_index: 6
+      speed: 1.5
+    - <<: *bg_ped_base
+      ai_control: true
+      spawn_position: [-39.752708435058594, -78.39167022705078, 0.5927670001983643, 0, -180, 0]
+      destination: [-38.206947326660156, -78.16140747070312, 0.5766065120697021, 0, -180, 0]
+      model_index: 8
+      speed: 1.5
+
+  veh_list: []
+    # - <<: *bg_veh_base
+    #   class: 'truck'
+    #   ignore_vehicles_percentage: 0
+    #   ignore_lights_percentage: 0
+    #   ignore_signs_percentage: 0
+    #   spawn_position: [-44.232159, 43.926693, 1.084704, 0, -90, 0]
+    #   destination: [67.12, 150.2, 1.0]
+    #   speed_perc: 100
+    #   model_index: 1
+    # - <<: *bg_veh_base
+    #   class: 'van'
+    #   ignore_vehicles_percentage: 0
+    #   ignore_lights_percentage: 0
+    #   ignore_signs_percentage: 0
+    #   spawn_position: [-42.25333786010742, -4.9807024002075195, 0.6685717701911926, 0, -90, 0]
+    #   destination: [67.12, 150.2, 1.0]
+    #   speed_perc: -100
+    #   model_index: 1
+    # - <<: *bg_veh_base
+    #   class: 'van'
+    #   ignore_vehicles_percentage: 0
+    #   ignore_lights_percentage: 0
+    #   ignore_signs_percentage: 0
+    #   spawn_position: [-42.25333786010742, -24.9807024002075195, 0.6685717701911926, 0, -90, 0]
+    #   destination: [67.12, 150.2, 1.0]
+    #   speed_perc: -100
+    #   model_index: 1
+    # - <<: *bg_veh_base
+    #   class: 'cyclist'
+    #   ignore_vehicles_percentage: 0
+    #   ignore_lights_percentage: 0
+    #   ignore_signs_percentage: 0
+    #   spawn_position: [-44.883141, -4.9807024002075195, 0.6685717701911926, 0, -90, 0]
+    #   destination: [67.12, 150.2, 1.0]
+    #   speed_perc: -100
+    #   model_index: 2
+    # - <<: *bg_veh_base
+    #   class: 'cyclist'
+    #   ignore_vehicles_percentage: 0
+    #   ignore_lights_percentage: 0
+    #   ignore_signs_percentage: 0
+    #   spawn_position: [-44.883141, -24.9807024002075195, 0.6685717701911926, 0, -90, 0]
+    #   destination: [67.12, 150.2, 1.0]
+    #   speed_perc: -100
+    #   model_index: 2
+    #   model_index: 1
+    # - <<: *bg_veh_base
+    #   class: 'cyclist'
+    #   ignore_vehicles_percentage: 0
+    #   ignore_lights_percentage: 0
+    #   ignore_signs_percentage: 0
+    #   spawn_position: [-41.883141, 57.098198, 1.098011, 0, -90, 0]
+    #   destination: [67.12, 150.2, 1.0]
+    #   speed_perc: -100
+    #   model_index: 1
+    # - <<: *bg_veh_base
+    #   class: 'cyclist'
+    #   ignore_vehicles_percentage: 0
+    #   ignore_lights_percentage: 0
+    #   ignore_signs_percentage: 0
+    #   spawn_position: [-41.883141, 50.098198, 1.098011, 0, -90, 0]
+    #   destination: [67.12, 150.2, 1.0]
+    #   speed_perc: -100
+    #   model_index: 1
+  # ped_list: 
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-58.248814, 2.452211, 0.675224, 0, 0, 0]
+  #     destination: [-36.775173, 3.253091, 1.030182, 0, 0, 0]
+  #     model_index: 0
+  #     speed: 1.5
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-59, 1, 0.675224, 0, 0, 0]
+  #     destination: [-37.775173, 3.253091, 1.030182, 0, 0, 0]
+  #     model_index: 5
+  #     speed: 1.2
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-60, 1, 0.675224, 0, 0, 0]
+  #     destination: [-38.775173, 3.253091, 1.030182, 0, 0, 0]
+  #     model_index: 5
+  #     speed: 1.2
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-29.503891, 38.832912, 1.334728, 0, -180, 0]
+  #     destination: [-84.308998, 35.149479, 1.458730, 0, -180, 0]
+  #     model_index: 3
+  #     speed: 1.4
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-28.503891, 38.832912, 1.334728, 0, 0, 0]
+  #     destination: [-83.308998, 35.149479, 1.458730, 0, 0, 0]
+  #     model_index: 3
+  #     speed: 1.4
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-27.503891, 38.832912, 1.334728, 0, 0, 0]
+  #     destination: [-82.308998, 35.149479, 1.458730, 0, 0, 0]
+  #     model_index: 3
+  #     speed: 1.4
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-85.308998, 35.149479, 1.458730, 0, -180, 0]
+  #     destination: [-47.503891, 39.832912, 1.334728, 0, -180, 0]
+  #     model_index: 4
+  #     speed: 1.4
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-83.308998, 35.149479, 1.458730, 0, -180, 0]
+  #     destination: [-31.503891, 37.832912, 1.334728, 0, -180, 0]
+  #     model_index: 5
+  #     speed: 1.4
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-81.308998, 29.149479, 1.458730, 0, -180, 0]
+  #     destination: [-29.503891, 38.832912, 1.334728, 0, -180, 0]
+  #     model_index: 3
+  #     speed: 1.4
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-75.308998, 31.149479, 1.458730, 0, -180, 0]
+  #     destination: [-57.503891, 39.832912, 1.334728, 0, -180, 0]
+  #     model_index: 4
+  #     speed: 1.4
+  #   - <<: *bg_ped_base
+  #     ai_control: true
+  #     spawn_position: [-79.308998, 39.149479, 1.458730, 0, -180, 0]
+  #     destination: [-31.503891, 37.832912, 1.334728, 0, -180, 0]
+  #     model_index: 5
+  #     speed: 1.4
+
+
+
+

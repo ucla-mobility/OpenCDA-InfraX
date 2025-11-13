@@ -1,0 +1,453 @@
+description: 'Copyright 2021 <UCLA Mobility Lab>
+
+  Author: Zhaoliang Zheng <zhz03@g.ucla.edu>
+
+  Content: This is the template configuration files in Town06'
+file_save: true
+output_directory: /media/guest/LidarData/new_scenario_data
+world:
+  dataset: v2x-infra
+  sync_mode: true
+  town: Town07
+  client_port: 2000
+  fixed_delta_seconds: 0.1
+  seed: 32
+  spectator_pos:
+  - -199.895248
+  - -50.241596
+  - 50
+  - -90
+  - -90
+  - 0
+  time_period: 300
+  weather:
+    sun_altitude_angle: 90
+    cloudiness: 0
+    precipitation: 0
+    precipitation_deposits: 0
+    wind_intensity: 0
+    fog_density: 0
+    fog_distance: 0
+    fog_falloff: 0
+    wetness: 0
+cav_base:
+  id: '1'
+  type: vehicle.lincoln.mkz2017
+  spawn_position:
+  - 46.734985
+  - 21.328648
+  - 1.006561
+  - 0.0
+  - 0.0
+  - 0.0
+  destination:
+  - 0.0
+  - 0.0
+  - 0.0
+  appearance_config:
+    color: 255,0,0
+    light:
+      position: false
+      low_beam: false
+      high_beam: false
+      break: false
+  v2x:
+    enable: true
+    communication_range: 45
+  sensors:
+    cameras:
+      visualize:
+      - 0
+      - 0
+      - 0
+      - 0
+      classic_config:
+        activate: true
+        config_name: opv2v
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_camera_name:
+      - stereo-zed
+      positions:
+      - - 0.0
+        - 0.0
+        - 2.5
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - image_size_x: 800
+        image_size_y: 600
+        fov: 120
+      save:
+      - 0
+    lidars:
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_lidar_name:
+      - ouster-64
+      positions:
+      - - 0.0
+        - 0.0
+        - 1.5
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - channels: 32
+        range: 100.0
+        points_per_second: 1000000
+        rotation_frequency: 10.0
+        upper_fov: 20.0
+        lower_fov: -25.0
+        atmosphere_attenuation_rate: 0.004
+        dropoff_general_rate: 0.3
+        dropoff_intensity_limit: 0.7
+        dropoff_zero_intensity: 0.4
+        noise_stddev: 0.02
+      save:
+      - 0
+    radars:
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_radar_name:
+      - SRIR144V3
+      positions:
+      - - 0.0
+        - 0.0
+        - 1.5
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - range: 40.0
+        points_per_second: 10000
+        horizontal_fov: 35
+        vertical_fov: 20
+      save:
+      - 0
+  sensing:
+    perception:
+      activate: true
+    localization:
+      activate: false
+      debug_helper:
+        show_animation: false
+  behavior:
+    ignore_traffic_light: false
+    collision_time_ahead: 2.0
+    local_planner:
+      debug_trajectory: false
+      debug: false
+  map_manager:
+    visualize: false
+    activate: false
+  controller:
+    type: pid_controller
+    args:
+      lat:
+        k_p: 0.75
+        k_d: 0.02
+        k_i: 0.4
+      lon:
+        k_p: 0.37
+        k_d: 0.024
+        k_i: 0.032
+      dynamic: false
+      dt: ${world.fixed_delta_seconds}
+      max_brake: 1.0
+      max_throttle: 1.0
+      max_steering: 0.3
+rsu_base:
+  sensors:
+    cameras:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_camera_name: &id001
+      - stereo-zed
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - -21.21
+        - 90.0
+        - 0.0
+      parameters:
+      - image_size_x: 800
+        image_size_y: 600
+        fov: 120
+      save:
+      - 0
+    lidars:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_lidar_name: &id003
+      - ouster-64
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - channels: 32
+        range: 100.0
+        points_per_second: 1000000
+        rotation_frequency: 10.0
+      save:
+      - 0
+    radars:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_radar_name: &id004
+      - SRIR144V3
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - range: 40.0
+        points_per_second: 10000
+        horizontal_fov: 35
+        vertical_fov: 20
+      save:
+      - 0
+bg_veh_base:
+  spawn_position:
+  - 12.0
+  - 192.31
+  - 0.3
+  - 0
+  - -90
+  - 0
+  destination:
+  - 67.12
+  - 150.2
+  - 1.0
+  class: car
+  model_index: 0
+  color: defualt
+  autopilot: true
+  auto_lane_change: false
+  ignore_lights_percentage: 0
+  ignore_signs_percentage: 0
+  distance_to_leading_vehicle: 5
+  ignore_vehicles_percentage: 0
+  speed_perc: -50
+  route:
+  - - 12.0
+    - 192.31
+    - 0.3
+  - - 67.12
+    - 150.2
+    - 1.0
+bg_ped_base:
+  ai_control: false
+  number: 2
+  spawn_position:
+  - 12.0
+  - 192.31
+  - 0.3
+  - 0
+  - -90
+  - 0
+  spawn_position_s:
+  - -58.248814
+  - 2.452211
+  - 0.675224
+  - 0
+  - 0
+  - 0
+  spawn_position_e:
+  - -60
+  - 1
+  - 0.675224
+  - 0
+  - 0
+  - 0
+  destination:
+  - 67.12
+  - 150.2
+  - 1.0
+  dest_dev: 1
+  model_index: 0
+  speed: 1.4
+  speed_dev: 0.4
+single_cav_list: []
+rsu_list:
+- sensors:
+    cameras:
+      attached: None
+      visualize: []
+      num: 3
+      frame_rate: 10
+      custom_enable: false
+      custom_camera_name: *id001
+      positions:
+      - - -205.659393
+        - 48.696968
+        - 4.947643
+        - -16.838068
+        - -2.410828
+        - 0.0
+      - - -205.659393
+        - 48.696968
+        - 4.947643
+        - -15.613853
+        - 70.471817
+        - 0.0
+      - - -205.659393
+        - 48.696968
+        - 4.947643
+        - -25.310883
+        - -68.750793
+        - 0.0
+      parameters:
+      - &id002
+        image_size_x: 800
+        image_size_y: 600
+        fov: 100
+      - *id002
+      - *id002
+      save:
+      - 1
+      - 1
+      - 1
+    lidars:
+      attached: None
+      visualize: []
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_lidar_name: *id003
+      positions:
+      - - -199.895248
+        - -50.241596
+        - 5.405561
+        - 0
+        - 0
+        - 0
+      parameters:
+      - channels: 64
+        range: 100.0
+        points_per_second: 1000000
+        rotation_frequency: 10.0
+        upper_fov: 10.0
+        lower_fov: -30.0
+      save:
+      - 1
+    radars:
+      attached: None
+      visualize: []
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_radar_name: *id004
+      positions:
+      - - -199.895248
+        - -50.241596
+        - 5.405561
+        - 0
+        - 0
+        - 0
+      parameters:
+      - range: 100.0
+        horizontal_fov: 35
+        vertical_fov: 20
+        points_per_second: 200000
+      save:
+      - 0
+  id: '-125'
+  center_pos:
+  - -199.895248
+  - -50.241596
+  - 0.0
+carla_traffic_manager:
+  sync_mode: true
+  global_distance: 5
+  global_speed_perc: -15
+  set_osm_mode: true
+  auto_lane_change: true
+  ignore_lights_percentage: 0
+  random: true
+  vehicle_list: null
+  range:
+  - - -180
+    - -160
+    - 40
+    - 55
+    - 2
+    - 2
+    - 10
+  - - -207
+    - -196
+    - 2
+    - 38
+    - 2
+    - 2
+    - 10
+  - - -205
+    - -195
+    - 60
+    - 83
+    - 2
+    - 2
+    - 10
+traffic_manager:
+  sync_mode: true
+  set_osm_mode: true
+  global_distance: 5
+  global_speed_perc: -15
+  auto_lane_change: true
+  ignore_lights_percentage: 0
+  spawn_type: range
+  random: true
+  range:
+  - - -180
+    - -160
+    - 40
+    - 55
+    - 2
+    - 2
+    - 10
+  - - -207
+    - -196
+    - 2
+    - 38
+    - 2
+    - 2
+    - 10
+  - - -205
+    - -195
+    - 60
+    - 83
+    - 2
+    - 2
+    - 10
+  ped_range: []
+  veh_list: null
+  ped_list: null
+current_time: '2025_06_28_15_37_25'

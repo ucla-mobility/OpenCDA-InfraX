@@ -1,0 +1,463 @@
+description: 'Copyright 2021 <UCLA Mobility Lab>
+
+  Author: Zhaoliang Zheng <zhz03@g.ucla.edu>
+
+  Content: This is the template configuration files in Town06'
+file_save: true
+output_directory: /media/guest/pred_1/4_cam_weather
+world:
+  sync_mode: true
+  town: Town07
+  client_port: 2000
+  fixed_delta_seconds: 0.1
+  seed: 20
+  spectator_pos:
+  - -102.60601043701172
+  - 55.00988006591797
+  - 78.79495239257812
+  - -90.0
+  - -180.0
+  - 0.0
+  time_period: 300
+  weather:
+    sun_altitude_angle: -90
+    cloudiness: 0
+    precipitation: 0
+    precipitation_deposits: 0
+    wind_intensity: 0
+    fog_density: 0
+    fog_distance: 0
+    fog_falloff: 0
+    wetness: 0
+rsu_base:
+  sensors:
+    cameras:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 20
+      custom_enable: false
+      custom_camera_name: &id001
+      - stereo-zed
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - -21.21
+        - 90.0
+        - 0.0
+      parameters:
+      - image_size_x: 800
+        image_size_y: 600
+        fov: 120
+      save:
+      - 0
+    lidars:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_lidar_name: &id003
+      - ouster-64
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - channels: 32
+        range: 100.0
+        points_per_second: 1000000
+        rotation_frequency: 10.0
+      save:
+      - 0
+    radars:
+      attached: None
+      visualize:
+      - 0
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_radar_name: &id004
+      - SRIR144V3
+      positions:
+      - - 5.74
+        - 36.64
+        - 7.52
+        - 0.0
+        - 0.0
+        - 0.0
+      parameters:
+      - channels: 32
+        range: 40.0
+        points_per_second: 120000
+        horizontal_fov: 35
+        vertical_fov: 20
+      save:
+      - 0
+bg_veh_base:
+  spawn_position:
+  - 12.0
+  - 192.31
+  - 0.3
+  - 0
+  - -90
+  - 0
+  destination:
+  - 67.12
+  - 150.2
+  - 1.0
+  class: car
+  model_index: 0
+  color: defualt
+  autopilot: true
+  auto_lane_change: false
+  ignore_lights_percentage: 0
+  ignore_signs_percentage: 0
+  distance_to_leading_vehicle: 5
+  ignore_vehicles_percentage: 0
+  speed_perc: -50
+  route:
+  - - 12.0
+    - 192.31
+    - 0.3
+  - - 67.12
+    - 150.2
+    - 1.0
+bg_ped_base:
+  ai_control: false
+  number: 2
+  spawn_position:
+  - 12.0
+  - 192.31
+  - 0.3
+  - 0
+  - -90
+  - 0
+  spawn_position_s: &id005
+  - -58.248814
+  - 2.452211
+  - 0.675224
+  - 0
+  - 0
+  - 0
+  spawn_position_e: &id006
+  - -60
+  - 1
+  - 0.675224
+  - 0
+  - 0
+  - 0
+  destination:
+  - 67.12
+  - 150.2
+  - 1.0
+  dest_dev: 1
+  model_index: 0
+  speed: 1.4
+  speed_dev: 0.4
+rsu_list:
+- sensors:
+    cameras:
+      attached: None
+      visualize: []
+      num: 4
+      frame_rate: 10
+      custom_enable: false
+      custom_camera_name: *id001
+      positions:
+      - - -93.59525299072266
+        - 47.685882568359375
+        - 5.826279640197754
+        - -30.89978
+        - 120.026871
+        - 0.0
+      - - -95.7681655883789
+        - 61.84957504272461
+        - 5.5720062255859375
+        - -30.539787
+        - -150.163246
+        - 0.0
+      - - -107.95317077636719
+        - 56.86199188232422
+        - 5.7247314453125
+        - -30.32757
+        - -60.05471
+        - 0.0
+      - - -107.11290740966797
+        - 44.39678955078125
+        - 5.657623291015625
+        - -30.739468
+        - 30.597301
+        - 0.0
+      parameters:
+      - &id002
+        image_size_x: 800
+        image_size_y: 600
+        fov: 100
+      - *id002
+      - *id002
+      - *id002
+      save:
+      - 1
+      - 1
+      - 1
+      - 1
+    lidars:
+      attached: None
+      visualize: []
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_lidar_name: *id003
+      positions:
+      - - -102.60601043701172
+        - 55.00988006591797
+        - 6.356435
+        - 0
+        - 0
+        - 0
+      parameters:
+      - channels: 64
+        range: 100.0
+        points_per_second: 1280000
+        rotation_frequency: 10.0
+        upper_fov: 10.0
+        lower_fov: -30.0
+      save:
+      - 1
+    radars:
+      attached: None
+      visualize: []
+      num: 1
+      frame_rate: 10
+      custom_enable: false
+      custom_radar_name: *id004
+      positions:
+      - - -61.889827728271484
+        - 20.25143814086914
+        - 1.047931
+        - 0.0
+        - 181.0
+        - 0.0
+      parameters:
+      - range: 50.0
+        points_per_second: 120000
+        horizontal_fov: 35
+        vertical_fov: 20
+      save:
+      - 0
+  id: '-125'
+  center_pos:
+  - -102.60601043701172
+  - 55.00988006591797
+  - 0.0
+carla_traffic_manager:
+  sync_mode: true
+  global_distance: 5
+  global_speed_perc: -100
+  set_osm_mode: true
+  auto_lane_change: false
+  ignore_lights_percentage: 0
+  random: true
+  vehicle_list: null
+  range:
+  - - -173.0565185546875
+    - -18.572189331054688
+    - 112.37930297851562
+    - 120.53739166259766
+    - 9
+    - 1
+    - 5
+  - - -107.48198699951172
+    - -101.8155746459961
+    - 61.91234588623047
+    - 107.18118286132812
+    - 3
+    - 1
+    - 5
+  - - -90.96705627441406
+    - -12.515384674072266
+    - 54.050804138183594
+    - 60.94224166870117
+    - 5
+    - 2
+    - 10
+  - - -100.68788146972656
+    - -98.002685546875
+    - -36.27522277832031
+    - 47.432273864746094
+    - 1
+    - 5
+    - 10
+  - - -193.8380584716797
+    - -112.6085433959961
+    - 47.730716705322266
+    - 52.39448165893555
+    - 5
+    - 1
+    - 5
+traffic_manager:
+  sync_mode: true
+  set_osm_mode: true
+  global_distance: 5
+  global_speed_perc: -100
+  auto_lane_change: false
+  ignore_lights_percentage: 0
+  spawn_type: mixed
+  random: true
+  range:
+  - - -173.0565185546875
+    - -18.572189331054688
+    - 112.37930297851562
+    - 120.53739166259766
+    - 9
+    - 1
+    - 5
+  - - -107.48198699951172
+    - -101.8155746459961
+    - 61.91234588623047
+    - 107.18118286132812
+    - 3
+    - 1
+    - 5
+  - - -143.28976440429688
+    - -108.6359634399414
+    - 51.004695892333984
+    - 51.32655715942383
+    - 3
+    - 1
+    - 10
+  - - -90.96705627441406
+    - -12.515384674072266
+    - 54.050804138183594
+    - 60.94224166870117
+    - 5
+    - 2
+    - 10
+  - - -100.68788146972656
+    - -98.002685546875
+    - -36.27522277832031
+    - 47.432273864746094
+    - 1
+    - 5
+    - 10
+  ped_range: []
+  ped_list:
+  - ai_control: true
+    number: 2
+    spawn_position:
+    - -94.92743682861328
+    - 43.8260498046875
+    - 1.3781859874725342
+    - -90
+    - 90
+    - 0
+    spawn_position_s: *id005
+    spawn_position_e: *id006
+    destination:
+    - -95.19412994384766
+    - 19.910263061523438
+    - 1.378125786781311
+    - 0
+    - -180
+    - 0
+    dest_dev: 1
+    model_index: 0
+    speed: 1.5
+    speed_dev: 0.4
+  - ai_control: true
+    number: 2
+    spawn_position:
+    - -94.92743682861328
+    - 56.8260498046875
+    - 1.3781859874725342
+    - -90
+    - 90
+    - 0
+    spawn_position_s: *id005
+    spawn_position_e: *id006
+    destination:
+    - -95.19412994384766
+    - 19.910263061523438
+    - 1.378125786781311
+    - 0
+    - -180
+    - 0
+    dest_dev: 1
+    model_index: 1
+    speed: 1.5
+    speed_dev: 0.4
+  - ai_control: true
+    number: 2
+    spawn_position:
+    - -95.19412994384766
+    - 39.91026306152344
+    - 1.378125786781311
+    - 90
+    - -90
+    - 0
+    spawn_position_s: *id005
+    spawn_position_e: *id006
+    destination:
+    - -94.92743682861328
+    - 49.8260498046875
+    - 1.3781859874725342
+    - -90
+    - 90
+    - 0
+    dest_dev: 1
+    model_index: 2
+    speed: 1.5
+    speed_dev: 0.4
+  - ai_control: true
+    number: 2
+    spawn_position:
+    - -91.55227661132812
+    - 57.905853271484375
+    - 1.70271635055542
+    - 0
+    - 90
+    - 0
+    spawn_position_s: *id005
+    spawn_position_e: *id006
+    destination:
+    - -94.56568908691406
+    - 10.785951614379883
+    - 1.7026969194412231
+    - -90
+    - 90
+    - 0
+    dest_dev: 1
+    model_index: 3
+    speed: 1.5
+    speed_dev: 0.4
+  - ai_control: true
+    number: 2
+    spawn_position:
+    - -87.55227661132812
+    - 53.905853271484375
+    - 1.70271635055542
+    - 0
+    - 90
+    - 0
+    spawn_position_s: *id005
+    spawn_position_e: *id006
+    destination:
+    - -94.56568908691406
+    - 8.785951614379883
+    - 1.7026969194412231
+    - -90
+    - 90
+    - 0
+    dest_dev: 1
+    model_index: 4
+    speed: 1.5
+    speed_dev: 0.4
+  veh_list: []
+current_time: '2025_07_17_20_19_24'
